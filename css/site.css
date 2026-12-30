@@ -2,7 +2,7 @@
 @font-face{font-family:Old;src:url(../fonts/OldStandard-Regular.ttf);font-display:swap}
 @font-face{font-family:Old;font-style:italic;src:url(../fonts/OldStandard-Italic.ttf);font-display:swap}
 @font-face{font-family:Old;font-weight:700;src:url(../fonts/OldStandard-Bold.ttf);font-display:swap}
-:root{--k:#141d4a;--w:#f3f3ef;--r:#d0211f;--m:clamp(18px,3.4vw,54px)}
+:root{--k:#0c0e1b;--w:#f3f3ef;--r:#d0211f;--m:clamp(18px,3.4vw,54px)}
 *{box-sizing:border-box;margin:0}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--k);color:var(--w);font:400 clamp(19px,1.5vw,23px)/1.4 Old,Georgia,serif}
