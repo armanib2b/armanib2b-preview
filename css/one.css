@@ -3,8 +3,8 @@
    Light parts = the carousels (cream paper, heavy slab letters, yellow marker, handwriting). */
 @font-face{font-family:Jost;src:url(../fonts/Jost-Book.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:Jost;src:url(../fonts/Jost-Bold.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Cover;src:url(../fonts/DMSerifDisplay.ttf);font-display:swap}
-@font-face{font-family:Slab;src:url(../fonts/AlfaSlabOne.ttf);font-display:swap}
+@font-face{font-family:Cover;src:url(../fonts/DMSerifDisplay.ttf?b);font-display:swap}
+@font-face{font-family:Slab;src:url(../fonts/AlfaSlabOne.ttf?b);font-display:swap}
 @font-face{font-family:Hand;src:url(../fonts/Caveat.ttf);font-weight:400 700;font-display:swap}
 :root{--ink:#1a1611;--night:#120d09;--cream:#f8f0de;--gold:#f0c45c;--mark:#f4cf1d;--red:#d23b2a;--card:#fffdf7;--m:clamp(20px,4.5vw,56px);--gap:clamp(76px,9vw,132px)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
