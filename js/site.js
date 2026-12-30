@@ -60,7 +60,7 @@ const vote=$('.vote');if(vote){const A={start:'We’ll find the problem people a
  const P=$$('.pick',vote);P.forEach(b=>b.onclick=()=>{P.forEach(x=>x.setAttribute('aria-pressed',x===b));lead('PickedDoor',{answer:$('.t',b).textContent});setTimeout(()=>cal(b.dataset.k),calm?0:1300)});
  $('.skip').onclick=()=>cal('');
  addEventListener('message',e=>{if(e.origin!=='https://calendly.com')return;const n=e.data?.event;if(n==='calendly.event_type_viewed'){seen=true;help.hidden=true}if(n==='calendly.event_scheduled'){track('BookedCall');location.href='booked.html'}})}
-$$('[data-sound]').forEach(b=>{const v=$(b.dataset.sound);b.onclick=()=>{if(v.muted){v.muted=false;v.currentTime=0;v.play();b.textContent='Quiet'}else{v.muted=true;b.textContent='Turn me up'}}});
+$$('[data-sound]').forEach(b=>{const v=$(b.dataset.sound);b.onclick=()=>{if(v.muted){$$('video').forEach(o=>{if(o!==v)o.muted=true});$$('[data-sound]').forEach(o=>{if(o!==b)o.textContent='Turn me up'});v.muted=false;v.currentTime=0;v.play();b.textContent='Quiet'}else{v.muted=true;b.textContent='Turn me up'}}});
 /* The gift */
 $('#gift')?.addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=f.elements.email.value.trim();if(!/^\S+@\S+\.\S{2,}$/.test(m)){$('.err',f).textContent='That email doesn’t look right. Check it and try again.';f.elements.email.focus();return}lead('TookGift',{email:m});f.innerHTML='<a class="btn" href="files/Armani-B2B-The-Next-Level-Has-A-System.pdf" target="_blank" rel="noopener">Open your guide</a>'});
 const st=$('.stick');if(st){const hide=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?hide.add(e.target):hide.delete(e.target));st.classList.toggle('on',!hide.size)},{threshold:.08});$$('[data-nostick]').forEach(e=>io.observe(e))}
