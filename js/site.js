@@ -21,7 +21,7 @@ const cast=$('.cast');if(cast){
  v.onended=()=>{track('HeardTheWholeThing');done=true;cur=-1;out.innerHTML='<span class="on">Your move...</span>';0;snd=false;v.muted=true;v.loop=true;label();hear.textContent='Say it again';setTimeout(()=>{if(done&&!snd){done=false;play()}},6000)};
  new IntersectionObserver(e=>{const on=e[0].isIntersecting;vis=on;if(!on&&!v.paused){v.pause()}else if(on&&!held&&!done&&v.paused)play()},{threshold:.15}).observe(cast);let vis=true;
  /* One engraved line, spiralling out of his face. Its thickness is the picture. After Claude Mellan, 1649. */
- const g=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!g)cast.classList.add('flat');else{
+ const g=cv.getContext('webgl',{antialias:false,alpha:true,powerPreference:'high-performance'});if(!g)cast.classList.add('flat');else{
  const sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(o));return o},p=g.createProgram();
  g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));
  g.attachShader(p,sh(g.FRAGMENT_SHADER,`precision highp float;uniform sampler2D s;uniform vec2 R,F,V;uniform float D,t,U,q;
@@ -29,18 +29,17 @@ const cast=$('.cast');if(cast){
  vec3 c=texture2D(s,clamp(uv,0.,1.)).rgb;c=pow(c*1.1,vec3(1.04));float l=dot(c,vec3(.34,.52,.14));
  vec2 d=x-F;float r=length(d)+.001,a=atan(d.y,d.x)/6.28318;float f=abs(fract(r/q-a+t*.45)-.5)*2.;
  float w=.5+.5*sin((log(r/U)*2.2-a*2.+t*.09)*6.28318);
- vec2 e=smoothstep(vec2(0.),vec2(.16,.12)*B,x)*smoothstep(vec2(0.),vec2(.2,.2)*B,B-x);float edge=e.x*e.y;
- float far=1.-smoothstep(.40,.78,r/U);float tone=(pow(1.-clamp(l*1.25,0.,1.),1.6)*.86+.05)*far;tone=mix(tone,tone*.55+.16*w,smoothstep(.36,.62,r/U));tone*=edge;
+ vec2 e=smoothstep(vec2(0.),vec2(.05)*B,x)*smoothstep(vec2(0.),vec2(.05)*B,B-x);float edge=e.x*e.y;
+ float far=1.-smoothstep(.8,1.4,r/U);float tone=(clamp(l*1.7,0.,1.)*.7+.16)*far;tone=mix(tone,tone*.55+.16*w,smoothstep(.36,.62,r/U));tone*=edge;
  float aa=1.6/(q*D)+.05;float ink=smoothstep(tone+aa,tone-aa,f)*smoothstep(.0,.05,tone);
  vec3 paper=vec3(.894,.918,.859),green=vec3(.063,.161,.122);float red=smoothstep(.16,.34,c.r-max(c.g,c.b))*smoothstep(.46,.34,c.g/(c.r+.01))*smoothstep(.40,.34,uv.y);
- vec3 line=mix(paper,mix(green,vec3(.80,.09,.09),red),max(ink,red*.8*edge*step(r/U,.6)));
- vec2 h=(d-vec2(0.,-.035*U))/vec2(.84,1.12);float m=smoothstep(.215,.345,length(h)/U);gl_FragColor=vec4(mix(c,line,m),1.);}`));
+ vec2 n=pow(abs(x/B-.5)*2.,vec2(4.));float m=smoothstep(.85,.97,pow(n.x+n.y,.25));vec3 ic=mix(vec3(.84,.86,.95),vec3(.87,.13,.12),red);gl_FragColor=mix(vec4(c,1.),vec4(ic*ink,ink),m);}`));
  g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(g.getAttribLocation(p,'a'),2,g.FLOAT,false,0,0);
  g.bindTexture(g.TEXTURE_2D,g.createTexture());[[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE],[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR]].forEach(z=>g.texParameteri(g.TEXTURE_2D,...z));g.texImage2D(g.TEXTURE_2D,0,g.RGB,1,1,0,g.RGB,g.UNSIGNED_BYTE,new Uint8Array([8,8,8]));
  const im=new Image;im.onload=()=>{g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);draw()};im.src=v.poster;
  const u=n=>g.getUniformLocation(p,n),Z={R:u('R'),F:u('F'),V:u('V'),D:u('D'),t:u('t'),U:u('U'),q:u('q')};let T=0,last=0,cap=1.6,slow=0,n0=0,fresh=true;const rvf='requestVideoFrameCallback' in v;if(rvf){const n=()=>{fresh=true;v.requestVideoFrameCallback(n)};v.requestVideoFrameCallback(n)}
  function size(){const D=Math.min(devicePixelRatio||1,cap),w=cast.clientWidth,h=cast.clientHeight;cv.width=w*D;cv.height=h*D;g.viewport(0,0,cv.width,cv.height);const tall=w<=480;
-  const vh=h*(tall?1.24:1.2),vw=vh*16/9;g.uniform2f(Z.R,cv.width,cv.height);g.uniform1f(Z.D,D);g.uniform2f(Z.V,vw,vh);g.uniform2f(Z.F,w*.5,vh*(tall?.33:.335));g.uniform1f(Z.U,vh*(tall?.84:.82));g.uniform1f(Z.q,tall?3.6:5)}
+  const vh=h*1.02,vw=vh*16/9;g.uniform2f(Z.R,cv.width,cv.height);g.uniform1f(Z.D,D);g.uniform2f(Z.V,vw,vh);g.uniform2f(Z.F,w*.5,vh*.35);g.uniform1f(Z.U,vh*(tall?.84:.82));g.uniform1f(Z.q,tall?3.6:5)}
  function draw(){g.uniform1f(Z.t,T);g.drawArrays(g.TRIANGLES,0,3)}
  function f(n){const dt=Math.min(60,n-last)/1000;last=n;if(vis&&!document.hidden){if(!calm&&!held)T+=dt;if(++n0>20&&cap>.8){slow=slow*.9+dt*.1;if(slow>.03){cap=Math.max(.8,cap-.3);slow=0;n0=0;size()}}if(v.readyState>1&&(!v.paused||v.currentTime>0)&&(fresh||!rvf)){fresh=false;g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v)}draw();if(!done)words()}requestAnimationFrame(f)}
  size();addEventListener('resize',()=>{size();if(cur>=0)0});requestAnimationFrame(f);}
