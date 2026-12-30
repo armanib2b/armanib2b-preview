@@ -115,3 +115,4 @@ footer{padding:26px 20px 110px;text-align:center;font-size:15px;opacity:.9;backg
 .pull{max-width:100%}
 @media(max-width:760px){.lab>video{object-position:50% 40%}.card .btn,.two .btn,.band .btn{padding-inline:16px;letter-spacing:.05em}}
 @media(max-width:760px){.cal{height:1040px}.top>img{max-height:34svh}.top p{margin:12px 0}}@media(min-width:761px){.wheel{width:min(41svh,560px)}.stage p{margin-bottom:14px}}
+.cal .calendly-spinner{position:absolute;top:120px;left:0;right:0;text-align:center}.cal .calendly-spinner:before{content:'Opening my calendar...';font:400 30px Fat}.cal{position:relative}.cal iframe{position:relative;border:0}
