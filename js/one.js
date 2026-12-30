@@ -12,3 +12,13 @@ const cal=$('.cal');if(cal){const s=document.createElement('script');s.src='http
  s.onload=()=>Calendly.initInlineWidget({url:AB.calendly+'?hide_gdpr_banner=1&primary_color=22306b&text_color=22306b',parentElement:cal,utm:{utmSource:'website'}});
  s.onerror=()=>{cal.innerHTML='<p style="padding:40px;text-align:center"><a href="'+AB.calendly+'">Open my calendar</a></p>'};document.head.append(s);
  addEventListener('message',e=>{if(e.origin!=='https://calendly.com')return;const n=e.data?.event;if(n==='calendly.event_type_viewed'||n==='calendly.page_height')cal.classList.add('on');if(n==='calendly.page_height'){const h=parseInt(e.data.payload.height);if(h>300)cal.style.height=h+'px'}if(n==='calendly.event_scheduled'){track('BookedCall');location.href='booked.html'}})}
+/* the free guide: name, email and phone first */
+const gf=$('#guideform');if(gf)gf.addEventListener('submit',async e=>{e.preventDefault();const f=gf.elements,err=$('.err',gf),v=k=>f[k].value.trim();
+ const bad=!v('name')?['name','Put your name in.']:!/^\S+@\S+\.\S{2,}$/.test(v('email'))?['email','That email doesn’t look right.']:v('phone').replace(/\D/g,'').length<10?['phone','That phone number looks too short.']:0;
+ ['name','email','phone'].forEach(k=>f[k].setAttribute('aria-invalid',bad&&bad[0]===k));if(bad){err.textContent=bad[1];f[bad[0]].focus();return}
+ if(v('website'))return;const to=AB.leadEndpoint||(/(^|\.)armanib2b\.com$/.test(location.hostname)?'/':'');const b=$('button',gf);b.disabled=true;b.textContent='One second...';
+ const d={'form-name':'guide',name:v('name'),email:v('email'),phone:v('phone')};let saved=false;
+ try{if(to)saved=(await fetch(to,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)})).ok}catch(x){}
+ if(to&&!saved){err.textContent='That didn’t go through. Try again.';b.disabled=false;b.textContent='Send me the guide';return}
+ if(saved)track('GotGuide');const box=document.createElement('div');box.tabIndex=-1;box.innerHTML='<h2></h2><p class="sub">Your guide is ready.</p><a class="btn" href="files/Armani-B2B-The-Next-Level-Has-A-System.pdf" download>Download it now</a><p class="small"><a href="#book">Then pick a time with me</a></p>'+(saved?'':'<p class="err">Preview only: your info was not saved.</p>');
+ $('h2',box).textContent='You got it, '+v('name').split(' ')[0];gf.parentNode.replaceWith(box);box.focus()});
