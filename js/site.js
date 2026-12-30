@@ -56,10 +56,12 @@ const lo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&!calm?e.ta
 /* The ballot, then the real calendar */
 const vote=$('.vote');if(vote){const A={busy:'Busy hides the real problem. We’ll find the one thing costing you the most.',liked:'Then it’s your offer, not you. We’ll fix the offer.',idea:'We’ll get you a yes before you build a thing.',secret:'The right people need to see you, and they need somewhere to go. We’ll map it.',stops:'We’ll pick the first job to hand to software.'};
  let w,open=false,seen=false;const warm=()=>w||(w=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.onload=ok;s.onerror=no;document.head.append(s)}));
- new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){warm().catch(()=>{});o.disconnect()}},{rootMargin:'1000px'}).observe(vote);
- const c=$('.cal'),when=$('.when'),help=$('#calhelp');
+  const c=$('.cal'),when=$('.when'),help=$('#calhelp');
  function cal(k,txt){when.hidden=false;$('.when p').textContent=k?A[k]:'It’s just me and you. Free.';fitAll();when.scrollIntoView({block:'start'});
-  warm().then(()=>{c.innerHTML='';seen=false;Calendly.initInlineWidget({url:AB.calendly+'?hide_gdpr_banner=1&primary_color=d5141b',parentElement:c,prefill:{customAnswers:{a1:txt?'I settled for: '+txt:''}},utm:{utmSource:'website',utmContent:k||'direct'}});setTimeout(()=>{help.hidden=seen},9000)},()=>{help.hidden=false})}
+  load().catch(()=>{help.hidden=false});setTimeout(()=>{help.hidden=seen},4000)}
+ /* the calendar opens itself, out of sight, while they read the ballot */
+ const load=()=>warm().then(()=>{if(open)return;open=true;c.innerHTML='';Calendly.initInlineWidget({url:AB.calendly+'?hide_gdpr_banner=1&primary_color=d5141b',parentElement:c,utm:{utmSource:'website',utmContent:'ballot'}})});
+ new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){load().catch(()=>{});o.disconnect()}},{rootMargin:'600px'}).observe(vote);
  $$('.box',vote).forEach(b=>b.onclick=()=>{$$('.box',vote).forEach(x=>x.setAttribute('aria-pressed',x===b));vote.classList.add('marked');const k=b.dataset.k,t=b.innerText.trim();lead('MarkedBallot',{answer:t});setTimeout(()=>cal(k,t),calm?0:650)});
  $('.skip').onclick=()=>cal('','');
  addEventListener('message',e=>{if(e.origin!=='https://calendly.com')return;const n=e.data?.event;if(n==='calendly.event_type_viewed'){seen=true;help.hidden=true}if(n==='calendly.event_scheduled'){track('BookedCall');location.href='booked.html'}})}

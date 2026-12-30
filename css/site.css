@@ -95,3 +95,4 @@ nav{display:none}.mark{font-size:25px}.mark img{width:34px;height:34px}
 .onpaper header{color:var(--k)}
 @media(min-width:821px){.onposter header{position:relative;padding-block:12px}.onposter .prog{min-height:calc(100svh - 64px)}.onposter .prog>img{height:calc(100svh - 64px)}.onposter .prog>div{padding-top:40px}}
 .onposter .prog>img{background:var(--k)}
+.when[hidden]{display:block;height:0;padding:0;overflow:hidden;visibility:hidden}
