@@ -121,3 +121,14 @@
 .prog>img.book{width:100%;max-height:64svh;padding:76px 20px 10px}.why{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.seal i{animation:none}}
+
+/* testimonials, three across */
+.ev .w{grid-column:span 2}.ev .w>img{aspect-ratio:49/68}
+/* who is Armani */
+.who{padding:clamp(56px,7vw,100px) max(var(--m),50% - 620px)}.who h2{font:400 clamp(40px,4.6vw,66px)/.94 Wood,Impact,sans-serif;text-transform:uppercase}
+.fun .who{border-top:0}.intro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(28px,5vw,76px);align-items:center}
+.intro img{width:100%;height:auto}.intro h2{font-size:clamp(46px,6vw,88px)}.intro p{margin-top:20px;font-size:clamp(20px,1.7vw,25px);line-height:1.38}.intro .big{font:400 clamp(30px,2.9vw,42px)/1.04 Wood,Impact,sans-serif;text-transform:uppercase;color:var(--r);text-wrap:balance}.intro .btn{margin-top:28px}
+.snaps{list-style:none;padding:0;margin-top:clamp(40px,5vw,72px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(20px,3vw,40px)}
+.snaps img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 12%}.snaps i{display:block;margin-top:16px;color:var(--r)}.snaps b{display:block;font:400 36px/1 Wood,Impact,sans-serif;text-transform:uppercase;margin:2px 0 8px}.snaps p{font-size:20px;line-height:1.36;text-wrap:pretty}
+@media(max-width:820px){.fun .ev{grid-template-columns:repeat(6,76vw)}.ev .w{grid-column:auto}.intro{grid-template-columns:minmax(0,1fr)}.intro img{width:calc(100% + 2*var(--m));margin-inline:calc(var(--m)*-1);max-width:none}.intro .btn{width:100%}
+.snaps{grid-template-columns:repeat(6,72vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding:0 var(--m) 8px;gap:18px}.snaps li{scroll-snap-align:center}}
