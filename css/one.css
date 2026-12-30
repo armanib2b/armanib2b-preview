@@ -30,7 +30,7 @@ header{padding:20px var(--m);display:flex;justify-content:center}.in header{just
 .snd{position:absolute;left:14px;top:14px;background:#fff;color:var(--blue);font-weight:700;font-size:16px;line-height:1;padding:12px 16px;border-radius:99px}.snd:hover{background:var(--gold)}
 /* 2. calendar */
 .cal{position:relative;margin-top:clamp(26px,3vw,40px);height:760px;overflow:hidden}.cal.on .calendly-spinner{display:none}
-.cal iframe{border:0;width:100%;height:100%}.cal .calendly-spinner{position:absolute;inset:90px 0 auto;text-align:center}.cal .calendly-spinner:before{content:"Opening my calendar..."}
+.cal iframe{border:0;width:100%;height:100%}.cal .calendly-spinner{z-index:1;font-weight:700;position:absolute;inset:90px 0 auto;text-align:center}.cal .calendly-spinner:before{content:"Opening my calendar..."}
 /* 3. clients */
 .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:clamp(28px,3.4vw,46px)}
 .row figure{position:relative}.row{max-width:1000px;margin-inline:auto}.row video{aspect-ratio:7/10;object-fit:cover;object-position:50% 100%;border-radius:14px;background:var(--soft)}.row figcaption{margin-top:12px;font-weight:700;line-height:1.25;text-align:center}
@@ -56,7 +56,7 @@ header{padding:20px var(--m);display:flex;justify-content:center}.in header{just
 q{display:block;font-weight:700;font-size:clamp(23px,2.5vw,32px);line-height:1.25;letter-spacing:-.01em;quotes:"“" "”"}cite{display:block;font-style:normal;margin:10px 0 40px}
 @media(max-width:700px){.row{gap:10px}.row figcaption{font-size:16px}.row .snd{left:8px;top:8px;font-size:14px;padding:9px 11px}
 .line{flex-wrap:wrap;row-gap:26px}.line li{flex:var(--r) 1 calc(var(--r)*34%)}}
-@media(max-width:560px){.btn{display:block;padding-inline:14px}.duo,.wide{grid-template-columns:minmax(0,1fr)}.cal{margin-inline:calc(12px - var(--m));height:1040px}.get li{grid-template-columns:1fr}
+@media(max-width:560px){.btn{display:block;padding-inline:14px}.duo,.wide{grid-template-columns:minmax(0,1fr)}.cal{margin-inline:calc(12px - var(--m));height:760px}.get li{grid-template-columns:1fr}
 .row{grid-template-columns:repeat(3,64vw);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--m)*-1);padding-inline:var(--m)}.row figure{scroll-snap-align:center}.snd{left:10px;top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.btn:after{animation:none}}
 /* ---- color and life: his spiral, his suit blue ---- */
@@ -102,3 +102,4 @@ input{font:400 19px/1.2 Jost,sans-serif;color:var(--blue);width:100%;padding:16p
 @media(max-width:760px){.pick{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.stick{width:calc(100% - 24px);padding:8px}.stick b{display:none}.stick .btn{flex:1}.fr.mini{bottom:92px;right:12px}.pick{gap:10px}.pick button{padding:24px 10px}.wait[open]{grid-template-columns:1fr}.wait img{height:190px;object-fit:cover;object-position:50% 0}.wait>div{padding:24px}}
 @media(prefers-reduced-motion:reduce){.stick{transition:none}.fr.mini,.told.in,.wait[open]{animation:none}}
+.soon{font-weight:700;color:var(--red);margin-top:10px!important}

@@ -9,17 +9,19 @@ $$('video').forEach(v=>seen.observe(v));
 $$('.snd').forEach(b=>{const v=$('video',b.parentNode),off=b.textContent;b.onclick=()=>{if(v.muted){$$('.snd').forEach(o=>{if(o!==b&&o.on)o.click()});b.on=true;v.muted=false;v.currentTime=0;v.play();b.textContent='Mute';track('TurnedSoundOn')}else{b.on=false;v.muted=true;b.textContent=off}}});
 const words=$('.words');if(words){const v=$('video',words.parentNode),go=()=>{let s='';for(const g of S)if(g[0][0]<=v.currentTime)s=g.map(l=>l[1]).join(' ');if(words.textContent!==s)words.textContent=s};v.addEventListener('timeupdate',go);go()}
 /* the real calendar, right on the page */
+/* so every booking says where it came from: the ad or link they used, and the page they booked on */
+const from=()=>{const q=new URLSearchParams(location.search);let a={};try{a=JSON.parse(sessionStorage.getItem('ab_from')||'{}');if(q.get('utm_source')){a={utmSource:q.get('utm_source')};if(q.get('utm_campaign'))a.utmCampaign=q.get('utm_campaign');sessionStorage.setItem('ab_from',JSON.stringify(a))}}catch(x){}return{utmSource:'work-page',...a,utmMedium:location.pathname.split('/').pop().replace(/^index|\.html$/g,'')||'home'}};from();
 const cal=$('.cal');const openCal=()=>{const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';
- s.onload=()=>Calendly.initInlineWidget({url:AB.calendly+'?hide_gdpr_banner=1&primary_color=22306b&text_color=22306b',parentElement:cal,utm:{utmSource:'website'}});
+ s.onload=()=>Calendly.initInlineWidget({url:AB.calendly+'?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=22306b&text_color=22306b',parentElement:cal,utm:from()});
  s.onerror=()=>{cal.innerHTML='<p style="padding:40px;text-align:center"><a href="'+AB.calendly+'">Open my calendar</a></p>'};document.head.append(s)};
 if(cal){const near=new IntersectionObserver(e=>{if(e[0].isIntersecting){near.disconnect();openCal()}},{rootMargin:'1200px'});near.observe(cal);
- addEventListener('message',e=>{if(e.origin!=='https://calendly.com')return;const n=e.data?.event;if(n==='calendly.event_type_viewed'||n==='calendly.page_height')cal.classList.add('on');if(n==='calendly.page_height'){const h=parseInt(e.data.payload.height);if(h>300)cal.style.height=h+'px'}if(n==='calendly.event_scheduled'){track('BookedCall');keep('done',1);location.href='booked.html'}})}
+ addEventListener('message',e=>{if(e.origin!=='https://calendly.com')return;const n=e.data?.event;if(n==='calendly.page_height'){const h=parseInt(e.data.payload.height);if(h>300){const was=cal.offsetHeight;cal.style.height=h+'px';if(Math.abs(was-h)>150&&cal.classList.contains('on')&&cal.getBoundingClientRect().top<-60)cal.scrollIntoView({block:'start'});/* each new step starts at its top */cal.classList.add('on')}}if(n==='calendly.event_scheduled'){track('BookedCall');keep('done',1);location.href='booked.html'}})}
 /* the free guide: name, email and phone first */
 const gf=$('#guideform');if(gf)gf.addEventListener('submit',async e=>{e.preventDefault();const f=gf.elements,err=$('.err',gf),v=k=>f[k].value.trim();
  const bad=!v('name')?['name','Put your name in.']:!/^\S+@\S+\.\S{2,}$/.test(v('email'))?['email','That email doesn’t look right.']:v('phone').replace(/\D/g,'').length<10?['phone','That phone number looks too short.']:0;
  ['name','email','phone'].forEach(k=>f[k].setAttribute('aria-invalid',bad&&bad[0]===k));if(bad){err.textContent=bad[1];f[bad[0]].focus();return}
- if(v('website'))return;const to=AB.leadEndpoint||(/(^|\.)armanib2b\.com$/.test(location.hostname)?'/':'');const b=$('button',gf);b.disabled=true;b.textContent='One second...';
- const d={'form-name':'guide',name:v('name'),email:v('email'),phone:v('phone')};let saved=false;
+ if(v('website'))return;const to=AB.leadEndpoint||(/(^|\.)armanib2b\.com$|\.netlify\.app$/.test(location.hostname)?'/':'');const b=$('button',gf);b.disabled=true;b.textContent='One second...';
+ const d={'form-name':'guide',from:from().utmSource,name:v('name'),email:v('email'),phone:v('phone')};let saved=false;
  try{if(to)saved=(await fetch(to,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(d)})).ok}catch(x){}
  if(to&&!saved){err.textContent='That didn’t go through. Try again.';b.disabled=false;b.textContent='Send me the guide';return}
  if(saved)track('GotGuide');keep('done',1);const box=document.createElement('div');box.tabIndex=-1;box.innerHTML='<h2></h2><p class="sub">Your guide is ready.</p><a class="btn" href="files/Armani-B2B-The-Next-Level-Has-A-System.pdf" download>Download it now</a><p class="small"><a href="#book">Then pick a time with me</a></p>'+(saved?'':'<p class="err">Preview only: your info was not saved.</p>');
