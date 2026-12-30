@@ -85,3 +85,6 @@ input{font:400 19px/1.2 Jost,sans-serif;color:var(--blue);width:100%;padding:16p
 @media(max-width:760px){.links{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.guide .cover{width:78%}.ask details{padding:0 18px}.end .btn{display:block}}
 @media(prefers-reduced-motion:reduce){.spin:before{animation:none}}
+/* more wins */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:760px;margin:44px auto 0}.shots img{width:100%;aspect-ratio:629/700;object-fit:cover;object-position:50% 40%;border-radius:16px;background:#fff}.shots figcaption{margin-top:12px;font-weight:700}
+@media(max-width:560px){.shots{gap:14px}}
